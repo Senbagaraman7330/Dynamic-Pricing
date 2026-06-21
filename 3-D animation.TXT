@@ -1,0 +1,29 @@
+3D Animation and Model Integration Documentation
+
+1. Model Loading
+- The model files (gltf, bin, textures) are now located in `/public/models/tarisland_-_dragon_high_poly/`.
+- We use the `useGLTF` hook to load the model from this public path:
+  `const scenePath = "/models/tarisland_-_dragon_high_poly/scene.gltf";`
+- Moving the files to the `public/` directory ensures that all textures and binary data are correctly served by the server, fixing the missing color/texture issues.
+
+2. Animation Implementation
+- We use the `useAnimations` hook to play the embedded animation clips.
+- Code: `const { actions } = useAnimations(animations, scene);`
+- The first available animation is played automatically on mount.
+
+3. Colors and Lighting
+- The model's colors come from its textures, which are now correctly loaded.
+- To enhance the appearance:
+  - `ambientLight` (intensity 10): Provides strong base illumination.
+  - `directionalLight`: Adds depth.
+  - `Environment` (preset="city"): Provides realistic reflections.
+
+4. Layout and Interactions
+- **Size/Position**: The model is scaled (`0.2`) and positioned (`[1, -4, 3]`) within a `group` to fit the `900px x 800px` container.
+- **Camera**: Positioned at `[-15, 0, -3]` with `fov: 50` to frame the model.
+- **Interactions**: No interactive controls (Zoom/Pan) are enabled, keeping the view static and focused.
+
+5. Dependencies used
+- `@react-three/fiber`
+- `@react-three/drei`
+- `three`
